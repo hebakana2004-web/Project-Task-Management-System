@@ -1,0 +1,86 @@
+<div class="tasks-page">
+  <div class="header">
+    <div>
+      <h1>Tasks</h1>
+      <p>Manage project tasks</p>
+    </div>
+
+    <button
+      *ngIf="role === 'Admin'"
+      class="add-btn"
+      (click)="toggleAddForm()">
+      + Add Task
+    </button>
+  </div>
+
+  <div class="form-card" *ngIf="showAddForm && role === 'Admin'">
+    <input type="text" placeholder="Task title" [(ngModel)]="title" name="title" />
+
+    <textarea placeholder="Task description" [(ngModel)]="description" name="description"></textarea>
+
+    <input type="text" [(ngModel)]="status" name="status" readonly />
+
+    <select [(ngModel)]="priority" name="priority">
+      <option>Low</option>
+      <option>Medium</option>
+      <option>High</option>
+    </select>
+
+    <input type="number" placeholder="Project Id" [(ngModel)]="projectId" name="projectId" />
+
+    <input type="number" placeholder="Assigned User Id" [(ngModel)]="assignedUserId" name="assignedUserId" />
+
+    <button class="save-btn" (click)="createTask()">
+      {{ editingTaskId ? 'Update Task' : 'Save Task' }}
+    </button>
+  </div>
+
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th>Id</th>
+          <th>Title</th>
+          <th>Description</th>
+          <th>Status</th>
+          <th>Priority</th>
+          <th>Project Id</th>
+          <th>User Id</th>
+          <th *ngIf="role === 'Admin'">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let task of tasks">
+          <td>{{ task.id }}</td>
+          <td>{{ task.title }}</td>
+          <td>{{ task.description }}</td>
+
+          <td>
+            <span *ngIf="role === 'Admin'">
+              {{ task.status }}
+            </span>
+
+            <select
+              *ngIf="role === 'User'"
+              [ngModel]="task.status"
+              (ngModelChange)="updateStatus(task.id, $event)">
+              <option value="To Do">To Do</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Done">Done</option>
+            </select>
+          </td>
+
+          <td>{{ task.priority }}</td>
+          <td>{{ task.projectId }}</td>
+          <td>{{ task.assignedUserId }}</td>
+
+          <td *ngIf="role === 'Admin'">
+            <button class="edit-btn" (click)="editTask(task)">Edit</button>
+            <button class="delete-btn" (click)="deleteTask(task.id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
