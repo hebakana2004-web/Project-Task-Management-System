@@ -10,7 +10,7 @@ export class TaskService {
 
   private http = inject(HttpClient); // Injects HttpClient
 
-  private apiUrl = 'https://localhost:7167/api/Task'; // Backend Task API
+  private apiUrl = 'http://localhost:8080/api/Task'; // Backend Task API
 
   // Gets all tasks from backend
   getTasks(): Observable<Task[]> {

@@ -10,7 +10,7 @@ export class ProjectService {
 
   private http = inject(HttpClient);
 
-  private apiUrl = 'https://localhost:7167/api/Project';
+  private apiUrl = 'http://localhost:8080/api/Project';
 
   // Get all projects from backend
   getProjects(): Observable<Project[]> {

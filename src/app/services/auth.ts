@@ -7,7 +7,7 @@ import { Injectable, inject } from '@angular/core'; // Injectable makes this cla
 export class AuthService {
   private http = inject(HttpClient); // Injects HttpClient to call the backend API
 
-  private baseUrl = 'https://localhost:7167/api/Auth'; // Backend Auth API URL
+  private baseUrl = 'http://localhost:8080/api/Auth'; // Backend Auth API URL
 
   login(data: any) {
     return this.http.post<any>(`${this.baseUrl}/login`, data); // Sends login data to backend
